@@ -1,0 +1,18 @@
+flowchart LR
+    U[PDF Upload or Data Folder] --> L[PDF Text Loader]
+    L --> C[Section/Text Chunking]
+    C --> E[Qwen3 Ollama Embeddings]
+    E --> V[(ChromaDB Vector Index)]
+    C --> B[BM25 Lexical Index]
+
+    Q[Student Question] --> D[Dense Search]
+    Q --> BM[BM25 Search]
+    V --> D
+    B --> BM
+
+    D --> R[Reciprocal Rank Fusion]
+    BM --> R
+    R --> RR[Lexical Reranking]
+    RR --> P[Top-K Evidence Context]
+    P --> LLM[Ollama Llama 3.2]
+    LLM --> A[Grounded Answer with Page Sources]

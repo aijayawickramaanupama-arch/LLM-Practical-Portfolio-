@@ -1,0 +1,3 @@
+mode,Recall@5,MRR,answer_correctness,average_latency_seconds
+baseline,1.0,1.0,0.4278846153846154,45.89141195000002
+hybrid,1.0,1.0,0.46153846153846156,41.26678206250017
